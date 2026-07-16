@@ -99,6 +99,18 @@ Yes, by default. A repo admin can typically force-merge or force-push past a req
 **Does this apply only to GitHub Actions, or other CI/CD tools too?**
 The policy enforcement is the same regardless of pipeline. Orca supports Block mode via Jenkins, GitLab CI, CircleCI, AWS CodeBuild, and Azure DevOps as well. This PoC uses GitHub Actions purely as the demo vehicle.
 
+**Does turning on Block mode enforce this everywhere automatically?**
+No. It only applies to pipelines that have the Orca scan step integrated. An image built or pushed outside that pipeline isn't scanned or blocked.
+
+**Does Orca also catch issues after deployment?**
+Yes, via continuous [registry scanning](https://docs.orcasecurity.io/sidescanning-technology) and [runtime sensors](https://docs.orcasecurity.io/dynamic-reachability-analysis), but that's detection, not blocking. It alerts on drift; it doesn't stop anything already running.
+
+**Could an exception or risk acceptance rule let a vulnerable image pass anyway?**
+Yes. If an exception is configured for a given finding, it can suppress the block even if the vulnerability would otherwise trigger it.
+
+**Does this policy apply to one project or the whole tenant?**
+Policies can be scoped per-project or tenant-wide. Worth confirming which applies here before assuming coverage extends beyond this repo.
+
 ## Sources
 
 - [AppSec: Policies](https://docs.orcasecurity.io/shift-left-security-policies)
@@ -106,4 +118,6 @@ The policy enforcement is the same regardless of pipeline. Orca supports Block m
 - [Admission Controller Architecture](https://docs.orcasecurity.io/admission-controller-architecture)
 - [Container Image Security - GitHub Actions](https://docs.orcasecurity.io/container-image-scanning-integrating-orca-cli-with-github-actions)
 - [Container Image Scanning via Orca CLI](https://docs.orcasecurity.io/container-image-scanning-via-orca-cli)
+- [SideScanning Technology Overview](https://docs.orcasecurity.io/sidescanning-technology)
+- [Dynamic Reachability Analysis](https://docs.orcasecurity.io/dynamic-reachability-analysis)
 - [Phase 3: Incorporate Security into the SDLC](https://docs.orcasecurity.io/phase-3-incorporate-security-into-the-sdlc)
