@@ -1,1 +1,1 @@
-FROM node:14.0.0
+FROM node:24-alpine
