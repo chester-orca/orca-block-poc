@@ -8,8 +8,13 @@ jobs:
     env:
       IMAGE_NAME: orca-block-poc
       PROJECT_KEY: chester-shiftleft
+      ORCA_SECURITY_API_TOKEN: ${{ secrets.ORCA_SECURITY_API_TOKEN }}
     steps:
       - uses: actions/checkout@v2
       - name: Docker Image Build
         run: docker build -t $IMAGE_NAME .
       - name: Orca CLI - Security Scanning
+        run: |
+          sudo apt update && sudo apt install -y curl
+          curl -sfL 'https://raw.githubusercontent.com/orcasecurity/orca-cli/main/install.sh' | bash
+          orca-cli -p "${PROJECT_KEY}" image scan ${IMAGE_NAME}
